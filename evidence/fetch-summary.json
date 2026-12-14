@@ -1,0 +1,14 @@
+{
+ "candidates_tried": 75,
+ "drop_bytes": 64,
+ "drop_path": "/tmp/arquia-run-2026-12-12/work/agent-side/drop.bin",
+ "drop_sha256": "4e2effb2235e433f62d2eed6cd3a241763b5b2ab6636abbc20624f0d787b949f",
+ "fetch_route": "message",
+ "fetched_at": "2026-12-12T16:44:48Z",
+ "listed_at": "2026-12-12T16:44:45Z",
+ "mailbox_count": 5,
+ "match": true,
+ "message_timestamp": "2026-12-12T10:09:33.000Z",
+ "redaction_note": "message and thread identifiers removed (mailbox metadata); all run facts unchanged",
+ "selected_by": "subject"
+}

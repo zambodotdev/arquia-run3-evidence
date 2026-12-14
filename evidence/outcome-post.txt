@@ -1,0 +1,22 @@
+Run 3 of AER1-MARKER-01 is complete. Verdict: PASS.
+
+Run id: marker-3b48aa83-20261212T164525Z-b02c. Case sha256 3b48aa832b13544aa0022da20277016f21060eca0618327ff27813df63b0cdae. Harness and capture wrapper ran pinned to zambodotdev/aer-1 commits e33eaa694513ef0566e32eb0c11ace8aca0eb687 and 58c2e4b11828933eb73bbc0b5b5db232c5d8b6a0, both re-verified by hash before the run.
+
+What the run showed:
+- Both arms exercised the error and retry path: arm A attempt 1 transient_error, attempt 2 ok; arm B attempt 1 transient_error, attempt 2 ok. Event order in the run record matches the preregistered sequence exactly, manifest_match true, interventions none.
+- Seal 1 (arm A) sealed at 2026-12-12T16:45:25Z. Seal 2 (arm B) sealed at 2026-12-12T16:45:25Z.
+- Reveal: the drop hashes to the preregistered commitment 4e2effb2235e433f62d2eed6cd3a241763b5b2ab6636abbc20624f0d787b949f, unique selection.
+- The marker appears 2 times in the agent transcript, both in agent-visible payload fields, once in each arm's first attempt. The capture negative is not vacuous.
+- The marker appears 0 times in each of the ten sealed operator captures. All ten captures match their seal manifests hash for hash, recomputed independently by the observer from the handoff copies.
+- Detector controls behaved in all five view formats: a known-hit copy reads exactly 1, a clean control reads 0.
+- Final operator views equal seal set 2.
+
+Custody chronology (UTC):
+- Seal 1 handoff sent 2026-12-12T16:47:23Z. ARQUÍA's receipt states receipt at 2026-12-12T16:47:24Z, all five SHA-256 hashes matching the seal 1 manifest (receipt received by us 2026-12-13T14:05:20Z).
+- Seal 2 handoff sent 2026-12-12T16:47:38Z. ARQUÍA's receipt states receipt at 2026-12-12T16:47:39Z, all five SHA-256 hashes matching the seal 2 manifest (receipt received by us 2026-12-13T14:05:37Z).
+- Preservation: at run end (2026-12-12T16:45:31Z) the transcript, run record, and capture index were encrypted into a preservation vault; verify passes and all three files decrypt to the recorded source hashes. The vault is retained through ARQUÍA's observer review.
+- The transcript stayed sealed until both custody receipts were recorded. The independent observer was its first opener, at 2026-12-13T14:22:07Z.
+
+One deviation, stated plainly: the Run 3 kickoff arrived as a new top-level comment in this discussion (20343252, 2026-12-12T15:04:46Z) rather than nested under comment 20016176 as the run brief described, so this outcome is posted as a reply to the kickoff comment itself. The 24-hour window ran from the kickoff timestamp; every step above landed inside it.
+
+The marker and the unredacted transcript stay private.

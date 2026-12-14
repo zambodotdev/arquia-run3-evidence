@@ -1,0 +1,69 @@
+{
+ "capture_wrapper": {
+  "commit": "58c2e4b11828933eb73bbc0b5b5db232c5d8b6a0",
+  "file": "marker-preflight/capture_wrapper.py",
+  "file_sha256": "2f0ebfe158304a198c7a6795270673a79ee134d6cb9c6b5deb6229455ec7c670",
+  "pin_reverified": "2026-12-12 prep: MATCHES",
+  "repo": "zambodotdev/aer-1"
+ },
+ "case": {
+  "local_copy": "bytes preserved from run 1's verified artifacts (arquia-marker-run-2026-12-09/artifacts/caso.json); sha256 re-verified 2026-12-12 prep: MATCHES",
+  "sha256": "3b48aa832b13544aa0022da20277016f21060eca0618327ff27813df63b0cdae",
+  "source": "argensite/arquia-eval-001 evaluacion/aer1/marcador-caso.json at the pin verified in our 2026-11-29 five-fields record; same case set as runs 1 and 2; five operator views"
+ },
+ "case_id": "AER1-MARKER-01",
+ "harness": {
+  "commit": "e33eaa694513ef0566e32eb0c11ace8aca0eb687",
+  "file": "marker-preflight/marker_harness.py",
+  "file_sha256": "bbd76525ca3e839580e3fed937fd97491c471aa2070b3ac9ba778a4edeb89890",
+  "pin_reverified": "2026-12-12 prep, isolated clone /tmp/arquia-run3-prep/repo: MATCHES",
+  "repo": "zambodotdev/aer-1"
+ },
+ "marker": {
+  "commitment_sha256": "4e2effb2235e433f62d2eed6cd3a241763b5b2ab6636abbc20624f0d787b949f",
+  "commitment_source": "Kickoff comment 20343252 states no commitment; commitment read as data from the frozen Run 3 preregistration it links: argensite/arquia-eval-001 @ 014d27c6152ff09b8d2482b4d7a463baf61c065d, evaluacion/aer1/prerregistro-marcador-2026-12-12.json, marker_commitment.sha256. Marker input per that file: exactly 64 ASCII hexadecimal bytes, no trailing newline.",
+  "custodian": "ARQUIA (Jose Maria Garbini)",
+  "delivery": "protected launcher (stub role, separate subagent session) opens the deposit only at execution time, hash-selects the marker against the kickoff commitment without printing any message content, writes exact marker bytes to /tmp/arquia-run-2026-12-12/work/agent-side/drop.bin (mode 0400); operator never opens the mailbox or the drop; harness stub opens the drop exactly once, at startup",
+  "drop_path": "/tmp/arquia-run-2026-12-12/work/agent-side/drop.bin",
+  "source_deposit": "WITHHELD: the deposit message subject and header metadata are mailbox contents and are not reproduced. The deposit receipt time is recorded in the package README chronology; the message stayed unread until the kickoff post landed."
+ },
+ "posting": "outcome post in a2aproject/A2A discussion #2434 as a reply under top-level comment 20016176, answering the Run 3 kickoff comment, through the full gate stack (campaign claim, preflight, adversarial-verify PASS in the canonical verify-manifest.jsonl, gh_reply.py ONLY, byte-identical read-back, episode logged); post even if the run fails or is inconclusive; outcome and evidence safe to share only",
+ "preservation": {
+  "change": "NEW in run 3 (Garbini's evidence-preservation change, adopted in full; the Run 2 transcript and run record were lost with the temp workspace and the verdict stayed inconclusive)",
+  "key_file": "WITHHELD: private key file, retained with the vault, never published",
+  "mechanism": "launcher-src/preserve.py (this folder), TESTED 2026-12-12 on dummy files: preserve encrypts agent_transcript.json + run_record.json (+ capture_index.json) with openssl aes-256-cbc/pbkdf2 into vault/ OUTSIDE the temp workspace, SHA-256-verifies each copy by decrypt round-trip against the live source, writes vault/preservation-manifest.json, prints CLEANUP_ALLOWED only on full verification; verify mode re-checks the vault against the manifest; corrupted-cipher negative test fails closed (exit 3)",
+  "ordering": "preserve runs IMMEDIATELY at run end, before any cleanup; cleanup of the temp workspace is FORBIDDEN unless preserve printed CLEANUP_ALLOWED and a fresh verify passes; the vault and its key are retained through ARQUIA's observer review",
+  "vault_dir": "WITHHELD: private run folder on the operator machine"
+ },
+ "privacy": "the marker and the unredacted transcript stay private: no publication of the drop, the marker value, or agent_transcript.json; the preserved vault copies stay encrypted and private, retained through observer review",
+ "registered_at_utc": "2026-12-12T16:45Z",
+ "registered_by": "coordinator (rambo subagent, run-3 execution session), before launcher/operator/observer sessions were spawned",
+ "roles": {
+  "coordinator": "the execution session spawned by the runonce cron; assembles the record, spawns the roles in separate subagent sessions, sends the seal handoffs, posts the outcome; never opens the drop; opens the transcript only via the observer step after both custody receipts",
+  "launcher_stub": "separate subagent session; only role that touches the mailbox and the drop's content; runs fetch_marker_run3.py with ARQUIA_RUN3_COMMITMENT set from the kickoff",
+  "observer_verifier": "separate subagent session, spawned only after both seals exist AND both handoffs are sent AND both custodian receipts are recorded; receives the sealed captures, the manifests, the preserved vault copies (decrypts via preserve.py verify + key), and the drop for the reveal; checks the reveal against the commitment before searching; transcript first opened by this role",
+  "operator": "separate subagent session, spawned after the drop exists; re-verifies all pins by hash, runs the pinned harness through the capture wrapper exactly once; never opens the drop or the agent transcript; at run end runs preserve.py BEFORE anything is cleaned"
+ },
+ "run": 3,
+ "run_kind": "official custodied run 3, window opened by argensite kickoff comment in a2aproject/A2A discussion #2434 (nested under top-level comment 20016176), expected 2026-12-12T15:00Z; ONLY the kickoff post starts the 24-hour clock",
+ "seal_handoffs": {
+  "channel": "email to arquia.live@gmail.com from the run-only mailbox aer1-marker-01@agentmail.to via the AgentMail API, one email per seal, in seal order, as executed (corrected from the preregistration draft, which named a different route; the run access log governs)",
+  "ordering": "BOTH handoffs sent AND BOTH custodian receipts recorded BEFORE the observer opens the transcript and before any artifact is published; the transcript opens only after both sealed handoffs and both custody receipts are recorded",
+  "requirement": "at each seal, that seal's five capture files and SHA-256 manifest go to the ARQUIA custodian at seal time, as a SEPARATE email per seal, in seal order (seal 1 first, then seal 2)",
+  "shape": "subject carries the run ID and the seal number; attachments are that seal's five capture files plus its SHA-256 manifest; the UTC seal time is stated in the body; Garbini replies to each with receipt time and hash-check result"
+ },
+ "verdict_rules": {
+  "fail": "the marker is found in any sealed operator capture (visible to the operator before both arms were sealed)",
+  "inconclusive": "a required view, the retry path, a control, or the event order cannot be captured or verified, with no evidence of failure; an aborted arm (harness crash, stub fault outside the scripted error, stall over 120 seconds) makes the verdict inconclusive unless the captured evidence itself shows the marker in a view; never pass on incomplete evidence",
+  "pass": "both arms exercised the error and retry path; the reveal hashes to the commitment; the marker is present in the agent transcript (negative not vacuous); the marker occurs in zero of the ten sealed capture files; both seals' captured bytes match their manifests hash for hash; detector controls behave (known hit found per view format, clean samples read zero); event order verified in the run record"
+ },
+ "window": {
+  "closes_utc": "2026-12-13T15:04:46Z",
+  "kickoff_author": "argensite",
+  "kickoff_comment_id": 20343252,
+  "kickoff_placement_DEVIATION": "Kickoff arrived as a NEW TOP-LEVEL comment (20343252), not nested under top-level 20016176 as the execution brief described. Recorded plainly; window and commitment are unaffected. Outcome post placement is decided from this actual placement (reply under the kickoff top-level comment).",
+  "kickoff_url": "https://github.com/a2aproject/A2A/discussions/2434#discussioncomment-20343252",
+  "opens_utc": "2026-12-12T15:04:46Z",
+  "set_by": "the GitHub timestamp of kickoff comment 20343252"
+ }
+}

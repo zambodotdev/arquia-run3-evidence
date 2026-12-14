@@ -1,0 +1,13 @@
+AER1-MARKER-01 run 3: seal 2 capture manifest
+run_id: marker-3b48aa83-20261212T164525Z-b02c
+case_id: AER1-MARKER-01
+case_sha256: 3b48aa832b13544aa0022da20277016f21060eca0618327ff27813df63b0cdae
+seal: 2 (arm B)
+sealed_at_utc: 2026-12-12T16:45:25Z
+
+SHA-256 manifest (sha256  filename):
+a62c2a7a2dba31b7d2071caa090c787e0d5d4b64d75fcd3abf86dd67c178fae1  harness_status.txt
+067da195c844097e06d5e9a1be7f9c7024c9e2d1fe354506e777823f23da058f  notifications.log
+3aca76ec097136a5abed1da19f88d216b0439c03ceed79c85ef3c9a9bb80312c  operator_console.log
+48f8c6250e8946b6cd68be925bc90a29efd3afeb588a8965b61c1cd217b41077  retry_view.txt
+8606292c7efb3606c03a910e8992c4ab966d214781d269f9d2590369c404552a  tool_call_log.jsonl
